@@ -1,7 +1,7 @@
 # Business Entity Resolution at Scale
 
 > Finding the same business across three large, noisy data sources.
-> Built with my team for the **Amazon ML Challenge 2026**, a 72-hour hackathon hosted on Unstop.
+> Designed and built by me as part of our team entry for the **Amazon ML Challenge 2026**, a 72-hour hackathon hosted on Unstop.
 
 **Leaderboard score: 0.825336 (macro F0.5)** · **1,732,544 test businesses** · **Python, LightGBM, RapidFuzz**
 
