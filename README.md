@@ -212,8 +212,8 @@ Python 3 and the packages listed in `requirements.txt`.
 ### Installation
 
 ```bash
-git clone https://github.com/SubhamMandal-2k24/AmazonML26.git
-cd AmazonML26
+git clone https://github.com/SubhamMandal-2k24/AmazonML2k26.git
+cd AmazonML2k26
 pip install -r requirements.txt
 ```
 
