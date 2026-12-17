@@ -29,16 +29,25 @@ def main(data_dir, artifacts_dir, out_dir):
     with open(os.path.join(artifacts_dir, "threshold.json")) as f:
         threshold = json.load(f)["threshold"]
 
+    import gc
     all_pair_frames = []
     for other_df in (s2, s3):
         cand = generate_candidates(s1, other_df)
-        pf = make_pair_frame(s1, other_df, cand)
-        if pf.empty:
-            continue
-        X = build_feature_matrix(pf)
-        pf = pf.copy()
-        pf["prob"] = clf.predict_proba(X)[:, 1]
-        all_pair_frames.append(pf)
+        s1_ids = list(cand.keys())
+        batch_size = 20000
+        for i in range(0, len(s1_ids), batch_size):
+            batch_ids = s1_ids[i:i + batch_size]
+            batch_cand = {eid: cand[eid] for eid in batch_ids}
+            pf = make_pair_frame(s1, other_df, batch_cand)
+            if pf.empty:
+                continue
+            X = build_feature_matrix(pf)
+            keep = pf[["source1_entity_id", "candidate_entity_id"]].copy()
+            keep["prob"] = clf.predict_proba(X)[:, 1]
+            all_pair_frames.append(keep)
+            del pf, X
+            gc.collect()
+            print(f"  scored batch {i//batch_size + 1}/{(len(s1_ids)-1)//batch_size + 1}")
 
     full = pd.concat(all_pair_frames, ignore_index=True) if all_pair_frames else pd.DataFrame(
         columns=["source1_entity_id", "candidate_entity_id", "prob"]

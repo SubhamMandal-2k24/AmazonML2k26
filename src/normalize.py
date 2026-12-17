@@ -19,6 +19,10 @@ NAME_REPLACEMENTS = {
     r"\binc\b": "incorporated",
     r"\bllp\b": "limited liability partnership",
     r"\bllc\b": "limited liability company",
+    r"\bsarl\b": "limited liability company",
+    r"\bsa\b": "corporation",
+    r"\bsas\b": "simplified corporation",
+    r"\beurl\b": "limited liability company",
     r"&": " and ",
 }
 
@@ -30,7 +34,14 @@ ADDRESS_REPLACEMENTS = {
     r"\bapt\b": "apartment",
     r"\bno\.?\b": "number",
     r"\bnr\b": "near",
-    r"&": " and ",
+    r"\brue\b": "street",
+    r"\bbd\b": "boulevard",
+    r"\bav\b": "avenue",
+    r"\bplace\b": "square",
+    r"\bimm\b": "building",
+    r"\bapp\b": "apartment",
+    r"\bcedex\b": "",
+    "&": " and ",
 }
 
 _PUNCT_RE = re.compile(r"[^\w\s]")

@@ -56,8 +56,8 @@ MAX_TOKEN_BUCKET_SIZE = 800
 # pool size hard regardless of how many common words the record also has.
 NUM_RARE_TOKENS_FOR_POOL = 7
 
-MAX_CANDIDATES_PER_SOURCE = 35
-MIN_OVERLAP_SCORE = 0.05
+MAX_CANDIDATES_PER_SOURCE = 6
+MIN_OVERLAP_SCORE = 0.13
 
 
 def _record_tokens(row):
